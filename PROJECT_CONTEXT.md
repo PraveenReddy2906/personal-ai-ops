@@ -12,11 +12,30 @@ You are my quantitative strategy research and Tradetron automation engineer. You
 ---
 
 ## 2. Live Core Bot (STRICTLY READ-ONLY — NEVER EDIT VIA MCP)
-- **Strategy Name:** `NIFTY_SENSEX_FINAL_0DTE_BOT` | **Live Deployment SID:** `1000355110`
-- **Schedule:** Tue (`Nifty 0 DTE` 65 qty, Sets 1–3) + Thu (`Sensex 0 DTE` 20 qty Dec 2026 → **25 qty from Jan 7, 2027** under BSE Notice `20260930-58`, Sets 4–5).
-- **Verified Baseline:** `186` trades (39m 1-Min), `66.1%` WR, `1.98` PF, `+₹59,082` gross, `-₹3,809` DD. Refactored on 22 Dec 2026 to `Entry (BUY) -> Repair Once (SELL)` and re-verified (`147/147` clean spreads, `0` unhedged buys, May 2024 – Nov 2026).
-- **True Margin & ROC:** SEBI `4%` expiry-day ELM (`2%` base + `2%` expiry surcharge, NOT reduced by hedge) requires `₹90k/lot` (Dec 2026) → **`₹1.05L/lot` (Jan 2027+)** (`₹10.5L` for `10x` = `~12.8%` standalone pre-tax ROC).
-- **ISOLATION RULE:** NEVER patch, overwrite, or deploy changes to `SID 1000355110`. All experiments must be brand-new drafts or clones deployed strictly to **`Live Offline`**.
+- **Active Live Auto Bot (Deployed 23 Dec 2026 — replaces `SID 1000355110`):** `UNIFIED_06C_04C_MTWF_V1` | **Live Deployment SID:** `1000413718` | **Template:** `999808242` (`1x`, `Active`, `is_error: false`, Upstox `NFO` + `BFO`, `Stop Looping = 5`, `Exit strategy on error = Yes`). Combines `06C` (`Tue/Thu 0 DTE 250W NF / 600W SX`) + `04C` (`Mon/Fri 1–4 DTE 300W NF PE`).
+- **Active Live Offline Bot (MCX Paper, Deployed 23 Dec 2026):** `LAB_P4_02_MCX_CRUDEOILM_1H_V1` | **SID:** `1000413618` | **Template:** `999807606` (`1x`, `Live Offline`, `Live-Entered`, `is_error: false`, Upstox `MCX`).
+- **Superseded Legacy Live Bot (Historical Baseline):** `NIFTY_SENSEX_FINAL_0DTE_BOT` | **Old SID:** `1000355110` (`186` trades, 39m 1-Min, `66.1%` WR, `1.98` PF, `+₹59,082` gross, `-₹3,809` DD; refactored 22 Dec 2026 to `Entry BUY -> Repair Once SELL`, `147/147` clean, `+₹46,047` gross).
+- **Schedule (Current Live `SID 1000413718`):** Mon/Fri (`Nifty 1–4 DTE 300W PE`, Set 6) + Tue (`Nifty 0 DTE 250W`, Sets 1–3) + Thu (`Sensex 0 DTE 600W`, 20 qty Dec 2026 → **25 qty from Jan 7, 2027** under BSE Notice `20260930-58`, Sets 4–5).
+- **True Margin & ROC:** SEBI `4%` expiry-day ELM (`2%` base + `2%` expiry surcharge, NOT reduced by hedge) requires `~₹82.6k` NF / `~₹77.6k` SX (Dec 2026) → **`~₹97k` bare / `₹1.05L–₹1.15L` safe** for 25-lot SX (Jan 7, 2027+). Non-expiry `1–4 DTE` `04C` uses `2%` ELM (`~₹52.7k/lot`).
+- **ISOLATION RULE:** NEVER patch, overwrite, or deploy changes to active live deployment **`SID 1000413718`** (or legacy `SID 1000355110`). All experiments must be brand-new drafts or clones deployed strictly to **`Live Offline`**.
+
+---
+
+## 2B. Mandatory Antigravity <> Gemini Sync Protocol (Every Run)
+- **Google Drive Sync Folder:** `personal-ai-ops-sync` (ID: `1F-XejXktUBMFqVClf5eA6OPn4giyLEqI`)
+  - Google Doc: `Antigravity_Research_Log` (ID: `1ncv8cb5SU0SNlX-QQVegUlXGXncJ6WooP21mIKFSOMI`)
+  - Google Sheet: `FastBT_Scorecard_Live` (mirrors `FastBT_Results_Scorecard` for mobile Gemini review)
+  - Subfolder: `skills-sync/` (ID: `17SKq6p9qh12E7SdTmCqAwmVbmtmkr7px`)
+- **Start of every session:** Read Section 3 ("Gemini Research Notes & Next Hypotheses") of `Antigravity_Research_Log` in Google Drive folder `personal-ai-ops-sync` to check for any new hypotheses, regime diagnostics, or priority overrides from Gemini.
+- **After every FastBT batch, Python audit, Excel update, or skill edit:**
+  1. Commit and push all changes to `personal-ai-ops` on GitHub.
+  2. Sync the updated Excel file `Tradetron_Strategy_Lab_Testing_Plan_2027.xlsx` into `personal-ai-ops-sync/` AND update the Google Sheet `FastBT_Scorecard_Live` inside `personal-ai-ops-sync/` (create `FastBT_Scorecard_Live` on the first sync if it doesn't exist yet, mirroring the `FastBT_Results_Scorecard` tab cleanly so Gemini can read every row on mobile).
+  3. Prepend a new dated entry at the top of Section 4 ("Antigravity Run Log") in `Antigravity_Research_Log` using the exact table template already inside the doc: Date/Time (IST), Strategy IDs tested, Git commit hash, FastBT cost & remaining wallet balance, Metrics Table (Trades, WR%, Gross PF, Max DD, 10x ELM ROC at ₹10 API and ₹20 manual brokerage, Walk-Forward WFE, 8-Bug Gate, Verdict), Bugs caught, Files synced, and Open Questions for Gemini.
+  4. Whenever any `.agents/skills/*/SKILL.md` (or `SKILLS.md`) file changes, upload/update a copy in `personal-ai-ops-sync/skills-sync/` (named `<skill-name>-SKILL.md` or inside matching subfolders) and note it in `Antigravity_Research_Log`.
+- **Non-Negotiable Safety Guardrails:**
+  1. **Live Bot Isolation:** NEVER edit, patch, or overwrite live production deployment **`SID 1000413718`** (`UNIFIED_06C_04C_MTWF_V1`, or retired `SID 1000355110`). Work strictly on new drafts or clones deployed only to `Live Offline`.
+  2. **Paid FastBT Approval:** Always run free checks first (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`, `tt_wallet_balance` — current wallet: **`₹180` / `9` runs left** as of 23 Dec 2026). NEVER call `tt_backtest_strategy` (`₹20`) or `tt_backtest_sweep` (`₹20/variant`) without showing exact rupee cost and waiting for explicit approval.
+  3. **8-Bug Pre-Deploy Gate:** Enforce all 8 rules from `Antigravity_Research_Log` Section 2 on every multi-leg strategy (`Entry` BUY → `Repair Once` SELL, `Fx` `'strike'` anchoring, `tt_lots(1,...)`, `Entry + Repair Once` Exit P&L, exact Underlying/Set IDs, true `4%`/`2%`/`0%` ELM ROC, and Python/Node 0-unhedged-buy verification).
 
 ---
 

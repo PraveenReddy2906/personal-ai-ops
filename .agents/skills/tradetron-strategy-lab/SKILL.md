@@ -17,9 +17,19 @@ Discover, build, backtest, and shortlist new systematic trading strategies using
 
 ## Hard Guardrails
 
-  - **90/10 Time Boundary:** Run new strategy exploration strictly on weekends after completing the Sunday 11:00 AM IST live bot audit. Never explore or tweak new strategies on weekday nights or during Comcast work hours. Pause all exploration if backend job-switch prep slips for 2 consecutive weeks.
-  - **Live Bot Isolation:** Never edit, patch, or overwrite the live production deployment `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`) through MCP or automated scripts. Always back up templates with `tt_export_strategy` into Git first, and experiment strictly on new drafts or `Live Offline` paper deployments (`tt_deploy_strategy_paper`).
-  - **Rs 300/Month FastBT Wallet Cap:** Check `tt_wallet_balance` and track cumulative monthly spend before every paid test. Always run free pre-checks (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`) first. Require explicit user confirmation showing the exact rupee cost before calling `tt_backtest_strategy` (Rs 20/run) or `tt_backtest_sweep` (Rs 20 per variant; cap variants so monthly total stays within Rs 300).
+  - **90/10 Time Boundary:** Run new strategy exploration strictly on weekends after completing the Sunday 11:00 AM IST live bot audit. Never explore or tweak new strategies on weekday nights or during Comcast work hours. Pause all exploration if backend job-switch prep slips for 2 consecutive weeks. *(Holiday sprint pause: Dec 23, 2026 – Jan 1, 2027.)*
+  - **Live Bot Isolation:** Never edit, patch, or overwrite active live production deployment `UNIFIED_06C_04C_MTWF_V1` (**`SID 1000413718`**, template `999808242`) or legacy `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`) through MCP or automated scripts. Always back up templates with `tt_export_strategy` into Git first, and experiment strictly on new drafts or `Live Offline` paper deployments (`tt_deploy_strategy_paper`).
+  - **FastBT Wallet Approval Gate:** Check `tt_wallet_balance` (balance `₹180` / `9` runs left as of 23 Dec 2026) and track cumulative spend before every paid test. Always run free pre-checks (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`) first. Require explicit user confirmation showing the exact rupee cost before calling `tt_backtest_strategy` (`₹20/run`) or `tt_backtest_sweep` (`₹20/variant`).
+
+## Mandatory Antigravity <> Gemini Sync Protocol (Every Run)
+
+  - **Start of every session:** Read Section 3 ("Gemini Research Notes & Next Hypotheses") of `Antigravity_Research_Log` (ID `1ncv8cb5SU0SNlX-QQVegUlXGXncJ6WooP21mIKFSOMI`) in Google Drive folder `personal-ai-ops-sync` (ID `1F-XejXktUBMFqVClf5eA6OPn4giyLEqI`) to check for any new hypotheses, regime diagnostics, or priority overrides from Gemini.
+  - **After every FastBT batch, Python/Node audit, Excel update, or skill edit:**
+      1. Commit and push all changes to `personal-ai-ops` on GitHub.
+      2. Sync the updated Excel file `Tradetron_Strategy_Lab_Testing_Plan_2027.xlsx` into `personal-ai-ops-sync/` AND update the Google Sheet `FastBT_Scorecard_Live` inside `personal-ai-ops-sync/` (mirroring the `FastBT_Results_Scorecard` tab cleanly so Gemini can read every row on mobile).
+      3. Prepend a new dated entry at the top of Section 4 ("Antigravity Run Log") in `Antigravity_Research_Log` using the exact table template already inside the doc: Date/Time (IST), Strategy IDs tested, Git commit hash, FastBT cost & remaining wallet balance, Metrics Table (Trades, WR%, Gross PF, Max DD, 10x ELM ROC at ₹10 API and ₹20 manual brokerage, Walk-Forward WFE, 8-Bug Gate, Verdict), Bugs caught, Files synced, and Open Questions for Gemini.
+      4. Whenever any `.agents/skills/*/SKILL.md` (or `SKILLS.md`) file changes, upload/update a copy in `personal-ai-ops-sync/skills-sync/` (ID `17SKq6p9qh12E7SdTmCqAwmVbmtmkr7px`, named `<skill-name>-SKILL.md` or inside matching subfolders) and note it in `Antigravity_Research_Log`.
+  - **Non-Negotiable Safety Rules:** Live Bot Isolation (`SID 1000413718` / legacy `1000355110`), Paid FastBT Approval (`tt_wallet_balance` + free checks first + exact `₹20` approval), and 8-Bug Pre-Deploy Gate (`Entry` BUY → `Repair Once` SELL, `Fx` `'strike'` anchoring, `tt_lots(1,...)`, `Entry + Repair Once` Exit P&L, exact Underlying/Set IDs, true `4%`/`2%`/`0%` ELM ROC, and Python/Node 0-unhedged-buy verification).
 
 ## Mandatory Pre-Analysis & Live-Feasibility Checklist (NEVER SKIP)
 
