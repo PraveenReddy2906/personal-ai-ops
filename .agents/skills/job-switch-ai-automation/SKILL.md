@@ -26,6 +26,7 @@ Mirror the exact `trading_ops/` Drive/Docs/Sheets bridge:
   - Mirror file: `job-switch-ai-automation-SKILL.md`
 
 ### Mandatory Handoff Protocol (Every Session)
+0. **Step 0 (Local Daily Apply Batch — 5-Second Naukri Recency Touch):** Because Naukri's WAF blocks GitHub Actions datacenter IPs (`Access Denied`), open `https://www.naukri.com/mnjuser/profile` locally in your signed-in browser (residential IP), click Edit on **Resume Headline**, make a harmless toggle (trailing space save → restore), and save to refresh Resdex recency.
 1. **Session Start:** Read Section 3 ("Pending for Antigravity") of `Job_Switch_Ops_Log` (via `python job_ops/scripts/sync_job_ops_drive.py --read-directives` or `gdocs readonly read`).
 2. **During Execution:**
    - Prefix any Google Sheets cell value starting with `+`, `-`, `=`, or `@` with a leading apostrophe `'` so Sheets never renders `#ERROR!`.

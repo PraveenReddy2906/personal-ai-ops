@@ -1,9 +1,11 @@
 name: Naukri Resdex Daily Refresh
 
 on:
-  schedule:
-    # Daily at 08:45 AM IST (03:15 UTC)
-    - cron: "15 3 * * *"
+  # Disabled: Naukri WAF returns "Access Denied" on GitHub Actions datacenter IPs.
+  # Run Naukri Resume Headline refresh locally as Step 0 of the daily apply batch.
+  # schedule:
+  #   # Daily at 08:45 AM IST (03:15 UTC)
+  #   - cron: "15 3 * * *"
   workflow_dispatch:
 
 permissions:

@@ -55,12 +55,15 @@ def decode_storage_state_b64(raw_b64: str) -> dict:
     return data
 
 
-def detect_block_or_expiry(url: str, page_text: str) -> str | None:
+def detect_block_or_expiry(url: str, page_text: str, page_title: str = "") -> str | None:
     low_url = (url or "").lower()
     low_text = (page_text or "").lower()
+    low_title = (page_title or "").lower()
+    if "access denied" in low_title or "access denied" in low_text:
+        return "WAF / datacenter-IP block detected (Access Denied — not a cookie expiry)."
     if "nlogin" in low_url or "/login" in low_url:
         return "Session expired (redirected to Naukri login page)."
-    if any(k in low_text for k in ("verify you are human", "captcha", "recaptcha", "cloudflare", "access denied")):
+    if any(k in low_text for k in ("verify you are human", "captcha", "recaptcha", "cloudflare")):
         return "CAPTCHA or anti-bot challenge detected."
     if any(k in low_text for k in ("enter otp", "one time password", "verify otp")):
         return "OTP verification challenge detected."
@@ -104,12 +107,15 @@ def refresh_profile(storage_state_path: Path, *, headless: bool = True, dry_run:
                 page_title = ""
 
             body_text = page.inner_text("body")[:4000]
-            issue = detect_block_or_expiry(page.url, body_text)
+            issue = detect_block_or_expiry(page.url, body_text, page_title=page_title)
             if issue:
+                if "WAF / datacenter-IP block" in issue:
+                    hint = "Run Naukri Resume Headline refresh locally on your HP laptop (residential IP) instead of GitHub Actions."
+                else:
+                    hint = "Please re-run export_naukri_state.py locally and update GitHub Secret NAUKRI_STORAGE_STATE_B64."
                 msg = (
                     f"Naukri Resdex Refresh HALTED: {issue} "
-                    f"(url={page.url} | title={page_title!r}). "
-                    "Please re-run export_naukri_state.py locally and update GitHub Secret NAUKRI_STORAGE_STATE_B64."
+                    f"(url={page.url} | title={page_title!r}). {hint}"
                 )
                 print(f"::warning::{msg}")
                 send_telegram_warning(msg)
