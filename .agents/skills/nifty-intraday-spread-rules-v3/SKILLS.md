@@ -25,7 +25,8 @@ Before giving ANY margin estimate, ROC/wealth projection, scaling sign-off, or s
 
 ## Active Live Production Bot (Deployed 20 Dec 2026; ELM & Repair-Once Corrected 22 Dec 2026)
 
-  - **Strategy:** `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`), `1x Live Auto` on Upstox (`NFO` live; `BFO` connector routing pending human Tradetron confirmation).
+  - **Active Live Bot (Deployed 23 Dec 2026 — replaces retired `SID 1000355110`):** `UNIFIED_06C_04C_MTWF_V1` (`SID 1000413718`, template `999808242`), `1x Live Auto` on Upstox (`NFO` + **`BFO` Sensex CONFIRMED live by Hemant, Tradetron Support, 23 Dec 2026**). Paper sleeve: `LAB_P4_02_MCX_CRUDEOILM_1H_V1` (`SID 1000413618`, `Live Offline`).
+  - **Legacy Baseline:** `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`, retired 23 Dec 2026).
   - **Verified `0 DTE` Margin Reality (`4%` Total ELM + Spread Width):**
       - **Nifty `1x` (`65 qty` @ `~25,500`, `150-pt` spread):** `~₹76,050` bare margin -> **Safe `1x` usable margin: `₹85k–₹90k` (`₹15k` cash)**. *(Day-1 Dec 22 `09:45 AM` Counter 1 caught `₹13,144.17` shortfall on `₹63.2k` funds -> auto-exited flat `-₹3.25`; Counters 2 & 3 at `12:35 PM` exposed concurrent-leg RMS race -> fixed via v15 `Repair Once` architecture.)*
       - **Sensex `1x` Dec 2026 (`20 qty` @ `~82,800`, `400-pt`):** `~₹74,240` bare margin -> **Safe: `₹85k–₹90k`**.

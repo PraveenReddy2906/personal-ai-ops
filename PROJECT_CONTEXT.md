@@ -12,7 +12,7 @@ You are my quantitative strategy research and Tradetron automation engineer. You
 ---
 
 ## 2. Live Core Bot (STRICTLY READ-ONLY — NEVER EDIT VIA MCP)
-- **Active Live Auto Bot (Deployed 23 Dec 2026 — replaces `SID 1000355110`):** `UNIFIED_06C_04C_MTWF_V1` | **Live Deployment SID:** `1000413718` | **Template:** `999808242` (`1x`, `Active`, `is_error: false`, Upstox `NFO` + `BFO`, `Stop Looping = 5`, `Exit strategy on error = Yes`). Combines `06C` (`Tue/Thu 0 DTE 250W NF / 600W SX`) + `04C` (`Mon/Fri 1–4 DTE 300W NF PE`).
+- **Active Live Auto Bot (Deployed 23 Dec 2026 — replaces `SID 1000355110`):** `UNIFIED_06C_04C_MTWF_V1` | **Live Deployment SID:** `1000413718` | **Template:** `999808242` (`1x`, `Active`, `is_error: false`, Upstox `NFO` + `BFO` **CONFIRMED live by Hemant, Tradetron Support, 23 Dec 2026**, `Stop Looping = 5`, `Exit strategy on error = Yes`). Combines `06C` (`Tue/Thu 0 DTE 250W NF / 600W SX`) + `04C` (`Mon/Fri 1–4 DTE 300W NF PE`).
 - **Active Live Offline Bot (MCX Paper, Deployed 23 Dec 2026):** `LAB_P4_02_MCX_CRUDEOILM_1H_V1` | **SID:** `1000413618` | **Template:** `999807606` (`1x`, `Live Offline`, `Live-Entered`, `is_error: false`, Upstox `MCX`).
 - **Superseded Legacy Live Bot (Historical Baseline):** `NIFTY_SENSEX_FINAL_0DTE_BOT` | **Old SID:** `1000355110` (`186` trades, 39m 1-Min, `66.1%` WR, `1.98` PF, `+₹59,082` gross, `-₹3,809` DD; refactored 22 Dec 2026 to `Entry BUY -> Repair Once SELL`, `147/147` clean, `+₹46,047` gross).
 - **Schedule (Current Live `SID 1000413718`):** Mon/Fri (`Nifty 1–4 DTE 300W PE`, Set 6) + Tue (`Nifty 0 DTE 250W`, Sets 1–3) + Thu (`Sensex 0 DTE 600W`, 20 qty Dec 2026 → **25 qty from Jan 7, 2027** under BSE Notice `20260930-58`, Sets 4–5).
@@ -34,7 +34,7 @@ You are my quantitative strategy research and Tradetron automation engineer. You
   4. Whenever any `.agents/skills/*/SKILL.md` (or `SKILLS.md`) file changes, upload/update a copy in `personal-ai-ops-sync/skills-sync/` (named `<skill-name>-SKILL.md` or inside matching subfolders) and note it in `Antigravity_Research_Log`.
 - **Non-Negotiable Safety Guardrails:**
   1. **Live Bot Isolation:** NEVER edit, patch, or overwrite live production deployment **`SID 1000413718`** (`UNIFIED_06C_04C_MTWF_V1`, or retired `SID 1000355110`). Work strictly on new drafts or clones deployed only to `Live Offline`.
-  2. **Paid FastBT Approval:** Always run free checks first (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`, `tt_wallet_balance` — current wallet: **`₹180` / `9` runs left** as of 23 Dec 2026). NEVER call `tt_backtest_strategy` (`₹20`) or `tt_backtest_sweep` (`₹20/variant`) without showing exact rupee cost and waiting for explicit approval.
+  2. **Paid FastBT Approval:** Always run free checks first (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`, `tt_wallet_balance` — current wallet: **`₹120` / `6` runs left** as of 24 Dec 2026). NEVER call `tt_backtest_strategy` (`₹20`) or `tt_backtest_sweep` (`₹20/variant`) without showing exact rupee cost and waiting for explicit approval.
   3. **8-Bug Pre-Deploy Gate:** Enforce all 8 rules from `Antigravity_Research_Log` Section 2 on every multi-leg strategy (`Entry` BUY → `Repair Once` SELL, `Fx` `'strike'` anchoring, `tt_lots(1,...)`, `Entry + Repair Once` Exit P&L, exact Underlying/Set IDs, true `4%`/`2%`/`0%` ELM ROC, and Python/Node 0-unhedged-buy verification).
 
 ---
@@ -57,7 +57,7 @@ The prior `₹300/month` FastBT cap is **lifted** for this curated 14-test sprin
 8. **`LAB-P2-02` (Queue #8, `~₹80`):** **Multi-Day (`3–6 DTE`) Volatility Squeeze Breakout Buyer** — Mon/Wed/Fri (`3–6 DTE` slow theta); `09:15–10:15` tight coil (`< 0.45%` Spot / BB squeeze) + `5m` break + VWAP + `RSI > 60 / < 40` (ATM/ITM-1); `20%` option SL; trail on `5m` SuperTrend or `1:2.5` R:R; `15:05` exit.
 9. **`LAB-P2-03` (Queue #9, `~₹60`):** **Opening Drive / Gap-and-Go PDH–PDL Momentum Buyer** — All days (`3–6 DTE` ATM, `NFO`); `09:20–09:45` strong `5m` break of PDH/PDL (body `> 60%`) + VWAP; `18%` SL; trail below `5m` EMA9/VWAP; cut flat trades by `11:00 AM`.
 10. **`LAB-P2-04` (Queue #10, `~₹60`):** **Liquidity Sweep / Failed Breakout Reversal Buyer** — Mon/Wed/Fri (`2–5 DTE` ATM); fades false breakouts sweeping PDH/PDL or ORB H/L that close back inside & cross VWAP; `22%` SL; `1:2.5` R:R or trail at `1:1.5`; max `1/day`.
-11. **`LAB-P2-05` (Queue #11, `~₹60`):** **Sensex High-Beta `15m` SuperTrend(10,2) + `ADX > 22` Trend Buyer** — Mon/Tue/Wed/Fri (`SX 1–4 DTE` ATM, `BFO` — verify BFO connector); `25%` initial SL → activate `15%` trailing SL at `+30%` profit; `15:05` exit.
+11. **`LAB-P2-05` (Queue #11, `~₹60`):** **Sensex High-Beta `15m` SuperTrend(10,2) + `ADX > 22` Trend Buyer** — Mon/Tue/Wed/Fri (`SX 1–4 DTE` ATM, `BFO` — CONFIRMED live by Hemant, 23 Dec 2026); `25%` initial SL → activate `15%` trailing SL at `+30%` profit; `15:05` exit.
 
 ### PLAN C — Priority 3: Low-Capital Debit & Positional Spreads (`~₹180` — Smoother Fallback)
 *Run Plan C if Plan A + Plan B do not yield 3–4 clean winners, or to substitute lower-variance debit spreads for high-DD naked buying:*
@@ -101,7 +101,7 @@ Load and follow these 3 skills strictly:
 5. **Correct Set Exit P&L:** Every Set `Exit` (both SL and Target branches) MUST sum `Entry` leg `1` PNL + `Repair Once` leg `1` PNL (zero stale leg `'2'` references). Never exit 100% qty inside `Repair Once`.
 6. **Exact Underlying & Set-ID Match:** Verify all 6 arguments of every `Traded Instrument` call match the Set's exact Underlying (`NIFTY 50` vs `SENSEX`) and Set number.
 7. **Error Recovery Rule:** Never click `Try Again` on rejected short legs; always verify `0 open` in Upstox → `Cancel` → fix → `Reactivate` post-window.
-8. **Python FastBT Integrity + `Live Offline` Gate:** Verify `0` unhedged Buy-only trades and `100%` exact spread widths in Python on exported `tt_backtest_trades`, confirm `BFO` connector support for Sensex, and deploy winners strictly to **`Live Offline`** for 2 weeks + Upstox Basket margin check (NEVER live capital).
+8. **Python FastBT Integrity + `Live Offline` Gate:** Verify `0` unhedged Buy-only trades and `100%` exact spread widths in Python on exported `tt_backtest_trades`, verify `BFO` connector support (Upstox `BFO` confirmed live by Hemant, 23 Dec 2026), and deploy winners strictly to **`Live Offline`** for 2 weeks + Upstox Basket margin check (NEVER live capital).
 
 **Exact Indian Cost Model for Deterministic Python Audits:**
 - **Brokerage:** Report BOTH conservative **`₹20/order`** AND verified Upstox API **`₹10/order`** (confirmed on CN `#14691343`).
@@ -115,5 +115,5 @@ Load and follow these 3 skills strictly:
 
 ## 7. Immediate First Step (Start Now — Do NOT Spend Credits Yet)
 1. Confirm you can read all 5 Excel workbooks above and load the 3 skills.
-2. Call free Tradetron MCP checks (`tt_wallet_balance` and confirm connection) and verify you will NOT touch `SID 1000355110`.
+2. Call free Tradetron MCP checks (`tt_wallet_balance` and confirm connection) and verify you will NOT touch active live **`SID 1000413718`** (or retired `SID 1000355110`).
 3. Present the exact draft specs (`Entry` BUY → `Repair Once` SELL) and exact rupee FastBT cost for **Batch 1 (`LAB-P1-01` through `LAB-P1-05`)**, starting with **`LAB-P1-01` (Unified Mon/Wed/Fri Hedged Iron Fly)**, and wait for my approval before running the first paid FastBT.

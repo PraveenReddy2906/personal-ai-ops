@@ -33,7 +33,8 @@ Always audit Condition Builder screenshots, JSON exports, and FastBT trade logs 
 
 ## LIVE DEPLOYED PRODUCTION BOT (ACTIVE 20 Dec 2026; DAY-1 ELM & REPAIR-ONCE AUDIT 22 Dec 2026)
 
-  - **Strategy Name:** `NIFTY_SENSEX_FINAL_0DTE_BOT` | **SID:** `1000355110` | **Status:** `Live Auto`, `1x`, Broker: `Upstox` (`NFO` verified; `BFO` pending human Tradetron connector confirmation).
+  - **Active Live Bot (Deployed 23 Dec 2026 — replaces legacy `SID 1000355110`):** `UNIFIED_06C_04C_MTWF_V1` | **SID:** `1000413718` | **Template:** `999808242` | **Status:** `Live Auto`, `1x`, Broker: `Upstox` (`NFO` + **`BFO` Sensex CONFIRMED live by Hemant, Tradetron Support, 23 Dec 2026**). Paper sleeve: `LAB_P4_02_MCX_CRUDEOILM_1H_V1` (`SID 1000413618`, `Live Offline`).
+  - **Retired Legacy Strategy (Historical Baseline):** `NIFTY_SENSEX_FINAL_0DTE_BOT` | **Old SID:** `1000355110` (replaced 23 Dec 2026).
   - **Execution Settings (v15 SOP):** All 5 Sets restructured with **Buy hedge in `Entry`** and **Sell short in `Repair Once`** (`Traded Instrument Qty > 0`, `Condition Checking = Continuously`), Set Exit P&L summing both `Entry` + `Repair Once` legs, `Initiation price = Immediate Fill`, `Exit Shorts first = Yes`, `Exit strategy on error = Yes`, `Stop Looping = 5`, `Universal Exit = 1505`, `Reactivate after 12 hours`.
   - **Subscription & True Margin Reality:** Tradetron Starter (`₹300+GST`) + Upstox Virtual Server Static IP (`₹100+GST`, valid till `20 Jan 2027`) = `₹472/month`. Day-1 live test (`22 Dec 2026`) proved: (a) Counter 1 (`09:45 AM`) Nifty `1x` `0 DTE` spread requires **`~₹76,050`** bare margin (`4%` ELM `₹66,300` + `150-pt` spread `₹9,750`), causing a `₹13,144.17` shortfall on `₹63.2k` funds (auto-exited flat `-₹3.25` gross); (b) Counters 2 & 3 (`12:35 PM`) hit concurrent-leg RMS naked-margin rejection until fixed via `Repair Once`. **Safe `1x` usable margin = `₹90k` (Dec 2026) -> `₹1.05L` (Jan 2027+ 25-lot Sensex `~₹92.8k` bare margin).**
   - **Master Live Workbook on Google Drive:** **`Trade_Journal_2027_Live_Master_v14.xlsx` / v15 SOP** (7 tabs: `Live_Trade_Ledger`, `Monthly_Summary_2027`, `Lot_Scaling_and_SOP`, `Panic_Proof_Drawdown_Matrix`, `Backtest_Final_Audit`, `PreLive_Margin_and_Checks` with live 4% ELM calculator & checklist, `Routine_Alarms_and_Balance`). Backtest companion: `Trade_Journal_2027_Backtest_Audit_v13_ELM_CORRECTED_2026_12_22.xlsx`.
@@ -56,7 +57,7 @@ Always audit Condition Builder screenshots, JSON exports, and FastBT trade logs 
 
 ## Mandatory Tradetron Reload SOP (For BSE `20 -> 25` & Any Lot Change)
 
-1.  Go to **Strategies -> Deployed -> `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`) -> `⋮` menu -> `Pause` -> `Exit`** (confirm `0 open`).
+1.  Go to **Strategies -> Deployed -> `UNIFIED_06C_04C_MTWF_V1` (`SID 1000413718`; legacy `SID 1000355110` retired) -> `⋮` menu -> `Pause` -> `Exit`** (confirm `0 open`).
 2.  Edit Strategy & click **Update** (Save):
       - **Jan 2027 BSE `20 -> 25` Revision (`Notice 20260930-58`, first 25-lot expiry Thu Jan 7, 2027):** Change ONLY Set 4 & Set 5 exits from `-750/+1200` to **`-950/+1500`** (keep Nifty Sets 1-3 at `-750/+1200`) and verify Upstox usable margin `>= ₹1.05L`.
       - **Scaling Multiplier (`1x -> 2x -> 4x -> 10x -> 20x`):** Scale ALL 5 Set exits linearly (`2x`: Nifty `-1500/+2400`, Sensex `-1900/+3000`; `4x`: Nifty `-3000/+4800`, Sensex `-3800/+6000`; `10x`: Nifty `-7500/+12000`, Sensex `-9500/+15000`; `20x`: Nifty `-15000/+24000`, Sensex `-19000/+30000`).

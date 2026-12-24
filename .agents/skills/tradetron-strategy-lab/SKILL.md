@@ -19,7 +19,7 @@ Discover, build, backtest, and shortlist new systematic trading strategies using
 
   - **90/10 Time Boundary:** Run new strategy exploration strictly on weekends after completing the Sunday 11:00 AM IST live bot audit. Never explore or tweak new strategies on weekday nights or during Comcast work hours. Pause all exploration if backend job-switch prep slips for 2 consecutive weeks. *(Holiday sprint pause: Dec 23, 2026 – Jan 1, 2027.)*
   - **Live Bot Isolation:** Never edit, patch, or overwrite active live production deployment `UNIFIED_06C_04C_MTWF_V1` (**`SID 1000413718`**, template `999808242`) or legacy `NIFTY_SENSEX_FINAL_0DTE_BOT` (`SID 1000355110`) through MCP or automated scripts. Always back up templates with `tt_export_strategy` into Git first, and experiment strictly on new drafts or `Live Offline` paper deployments (`tt_deploy_strategy_paper`).
-  - **FastBT Wallet Approval Gate:** Check `tt_wallet_balance` (balance `₹180` / `9` runs left as of 23 Dec 2026) and track cumulative spend before every paid test. Always run free pre-checks (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`) first. Require explicit user confirmation showing the exact rupee cost before calling `tt_backtest_strategy` (`₹20/run`) or `tt_backtest_sweep` (`₹20/variant`).
+  - **FastBT Wallet Approval Gate:** Check `tt_wallet_balance` (balance `₹120` / `6` runs left as of 24 Dec 2026) and track cumulative spend before every paid test. Always run free pre-checks (`tt_check_edge`, `tt_validate_markdown`, `tt_check_backtestability`) first. Require explicit user confirmation showing the exact rupee cost before calling `tt_backtest_strategy` (`₹20/run`) or `tt_backtest_sweep` (`₹20/variant`).
 
 ## Mandatory Antigravity <> Gemini Sync Protocol (Every Run)
 
@@ -37,7 +37,7 @@ Before drafting, backtesting, or shortlisting ANY candidate strategy, enforce AL
 
 1.  **True DTE-Specific SEBI Margin (`4%` ELM on `0 DTE` vs `2%` ELM on `1–4 DTE`):** Short index options on expiry day pay **`4%` total ELM** (`Notional × 0.04 + Spread Width × Qty`, NOT waived by hedge -> `~₹90k–₹1.05L/lot`), whereas non-expiry `1–4 DTE` hedged spreads pay only **`2%` base ELM** (`~₹45k–₹55k/lot`)! Always compute ROC on **actual DTE-specific margin**, and remember calendar spreads get zero expiry-day hedge benefit.
 2.  **Upfront Cash, Freeze Limits & Lot Revisions:** Account for `100%` upfront Buy-leg cash, NSE/BSE lot changes (Nifty `65`, Sensex `25` Jan 2027+), and freeze limits (`27 lots` Nifty / `40 lots` Sensex).
-3.  **Broker & Connector Segment Check:** Verify BOTH Broker API (Upstox) AND Tradetron's live connector support the strategy's exchange (`NFO`, `BFO`, `NSE`, `MCX`) before investing FastBT budget.
+3.  **Broker & Connector Segment Check:** Verify BOTH Broker API (Upstox) AND Tradetron's live connector support the strategy's exchange (`NFO`, `BFO` **CONFIRMED live by Hemant, Tradetron Support, 23 Dec 2026**, `NSE`, `MCX`) before investing FastBT budget.
 4.  **SEBI Algo Execution Mechanics:** Check `Immediate Fill` limit-order slippage, `Repair Once` sequential leg execution (`Buy` in Entry -> `Sell` in Repair Once), `Exit Shorts first = Yes`, `1-Min` SL overshoot, Set-level P&L isolation, simultaneous margin overlap (`MornOpen`), and partial-rejection `Exited` state behavior.
 5.  **Full Cost & Tax Reality:** Deduct Upstox per-order charges, realistic bid-ask slippage, `₹472/mo` fixed Tradetron+Static IP, and **`31.2%` annual F&O slab tax** when projecting wealth impact.
 
