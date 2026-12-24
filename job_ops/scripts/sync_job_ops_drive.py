@@ -149,24 +149,40 @@ def _get_service_account_credentials():
     raw = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not raw:
         cred_file = os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
-        if cred_file and Path(cred_file).exists():
-            raw = Path(cred_file).read_text(encoding="utf-8")
+        if cred_file and "\n" not in cred_file and len(cred_file) < 260:
+            cred_path = Path(cred_file)
+            if cred_path.exists():
+                raw = cred_path.read_text(encoding="utf-8").strip()
     if not raw:
         return None
 
     from google.oauth2 import service_account  # type: ignore
 
-    if Path(raw).exists():
-        info = json.loads(Path(raw).read_text(encoding="utf-8"))
-    else:
-        info = json.loads(raw)
+    try:
+        if raw.startswith("{"):
+            info = json.loads(raw)
+        elif "\n" not in raw and len(raw) < 260 and Path(raw).exists():
+            info = json.loads(Path(raw).read_text(encoding="utf-8"))
+        else:
+            info = json.loads(raw)
+        if not isinstance(info, dict):
+            raise ValueError("Service account JSON must be an object.")
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(
+            f"Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON credentials ({type(exc).__name__})."
+        ) from None
 
     scopes = [
         "https://www.googleapis.com/auth/drive",
         "https://www.googleapis.com/auth/spreadsheets",
         "https://www.googleapis.com/auth/documents",
     ]
-    return service_account.Credentials.from_service_account_info(info, scopes=scopes)
+    try:
+        return service_account.Credentials.from_service_account_info(info, scopes=scopes)
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(
+            f"Failed to construct Google service account credentials ({type(exc).__name__})."
+        ) from None
 
 
 def _backend_mode() -> str:

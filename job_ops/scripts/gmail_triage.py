@@ -49,7 +49,14 @@ from sync_job_ops_drive import (  # noqa: E402
 
 SEEN_CACHE_PATH = REPO_ROOT / "job_ops" / "data" / "seen_jobs.json"
 DEDUP_WINDOW_DAYS = 60
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+GEMINI_FALLBACK_MODELS = [
+    m
+    for m in dict.fromkeys([GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
+    if m
+]
+_LOGGED_GEMINI_ERRORS: set[tuple[str, int]] = set()
 
 VALID_BUCKETS = {
     "INTERVIEW_CALL",
@@ -220,7 +227,7 @@ def classify_with_rules(subject: str, sender: str, body: str) -> dict[str, Any]:
 
 
 def classify_with_gemini(subject: str, sender: str, body: str, api_key: str) -> dict[str, Any]:
-    """Classify email using Gemini Flash-Lite REST API."""
+    """Classify email using Gemini Flash-Lite REST API with fallback models."""
     prompt = (
         "Classify this job-search email into EXACTLY ONE JSON object with keys: "
         'bucket (one of INTERVIEW_CALL, ONLINE_ASSESSMENT, RECRUITER_OUTREACH, JOB_ALERT_DIGEST, REJECTION_NOISE), '
@@ -230,30 +237,53 @@ def classify_with_gemini(subject: str, sender: str, body: str, api_key: str) -> 
         f"Subject: {subject[:200]}\n"
         f"Body:\n{body[:2000]}"
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={urllib.parse.quote(api_key)}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
+        "generationConfig": {"responseMimeType": "application/json"},
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(raw_text)
-    bucket = str(parsed.get("bucket", "REJECTION_NOISE")).upper().strip()
-    if bucket not in VALID_BUCKETS:
-        bucket = "REJECTION_NOISE"
-    return {
-        "bucket": bucket,
-        "company": str(parsed.get("company", ""))[:80] or "Unknown",
-        "deadline_ist": str(parsed.get("deadline_ist", ""))[:40],
-        "summary": str(parsed.get("summary", subject[:120]))[:140],
-    }
+    last_exc: Exception | None = None
+    for model in GEMINI_FALLBACK_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+            bucket = str(parsed.get("bucket", "REJECTION_NOISE")).upper().strip()
+            if bucket not in VALID_BUCKETS:
+                bucket = "REJECTION_NOISE"
+            return {
+                "bucket": bucket,
+                "company": str(parsed.get("company", ""))[:80] or "Unknown",
+                "deadline_ist": str(parsed.get("deadline_ist", ""))[:40],
+                "summary": str(parsed.get("summary", subject[:120]))[:140],
+            }
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            err_key = (model, exc.code)
+            if err_key not in _LOGGED_GEMINI_ERRORS:
+                _LOGGED_GEMINI_ERRORS.add(err_key)
+                try:
+                    snippet = exc.read().decode("utf-8", errors="replace").replace("\n", " ")[:240]
+                except Exception:  # noqa: BLE001
+                    snippet = ""
+                print(f"[WARN] Gemini HTTP {exc.code} on model={model}: {snippet}")
+            continue
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            continue
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("No Gemini models configured.")
 
 
 def send_telegram_alert(message: str, *, dry_run: bool = False) -> bool:
