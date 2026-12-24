@@ -279,11 +279,36 @@ def send_telegram_alert(message: str, *, dry_run: bool = False) -> bool:
         return False
 
 
-def fetch_recent_emails(max_messages: int = 30, lookback_days: int = 2) -> list[dict[str, str]]:
-    user = os.getenv("GMAIL_USER", "").strip()
-    app_pw = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+def get_gmail_accounts() -> list[tuple[str, str]]:
+    """Return list of (user, app_password) tuples for all configured inboxes.
+
+    Supports both primary (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) and secondary
+    (`GMAIL_USER_2`, `GMAIL_APP_PASSWORD_2`) accounts so Naukri and LinkedIn
+    emails can both be monitored.
+    """
+    accounts: list[tuple[str, str]] = []
+    u1 = os.getenv("GMAIL_USER", "").strip()
+    p1 = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+    if u1 and p1:
+        accounts.append((u1, p1))
+    u2 = os.getenv("GMAIL_USER_2", "").strip()
+    p2 = os.getenv("GMAIL_APP_PASSWORD_2", "").strip()
+    if u2 and p2:
+        accounts.append((u2, p2))
+    return accounts
+
+
+def fetch_recent_emails(
+    max_messages: int = 30,
+    lookback_days: int = 2,
+    *,
+    user: str | None = None,
+    app_pw: str | None = None,
+) -> list[dict[str, str]]:
+    user = (user or os.getenv("GMAIL_USER", "")).strip()
+    app_pw = (app_pw or os.getenv("GMAIL_APP_PASSWORD", "")).strip()
     if not user or not app_pw:
-        raise RuntimeError("Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variables.")
+        raise RuntimeError("Missing Gmail IMAP credentials (GMAIL_USER / GMAIL_APP_PASSWORD).")
 
     since_date = (dt.datetime.now(IST) - dt.timedelta(days=lookback_days)).strftime("%d-%b-%Y")
     messages: list[dict[str, str]] = []
@@ -413,7 +438,8 @@ def main() -> int:
     parser.add_argument("--lookback-days", type=int, default=2)
     args = parser.parse_args()
 
-    if args.dry_run and not (os.getenv("GMAIL_USER") and os.getenv("GMAIL_APP_PASSWORD")):
+    accounts = get_gmail_accounts()
+    if args.dry_run and not accounts:
         print("[DRY-RUN] GMAIL credentials not set; running synthetic triage smoke test.")
         sample = [
             {
@@ -438,8 +464,28 @@ def main() -> int:
         process_messages(sample, dry_run=True)
         return 0
 
-    messages = fetch_recent_emails(max_messages=args.max_messages, lookback_days=args.lookback_days)
-    process_messages(messages, dry_run=args.dry_run)
+    if not accounts:
+        raise RuntimeError(
+            "No Gmail accounts configured. Set GMAIL_USER/GMAIL_APP_PASSWORD "
+            "(and optionally GMAIL_USER_2/GMAIL_APP_PASSWORD_2 for a second inbox)."
+        )
+
+    all_messages: list[dict[str, str]] = []
+    for idx, (acct_user, acct_pw) in enumerate(accounts, start=1):
+        print(f"[IMAP] Fetching recent emails from inbox #{idx} (address redacted)...")
+        try:
+            fetched = fetch_recent_emails(
+                max_messages=args.max_messages,
+                lookback_days=args.lookback_days,
+                user=acct_user,
+                app_pw=acct_pw,
+            )
+            print(f"[IMAP] Inbox #{idx}: fetched {len(fetched)} message(s).")
+            all_messages.extend(fetched)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[WARN] Inbox #{idx} fetch failed: {type(exc).__name__}: {exc}")
+
+    process_messages(all_messages, dry_run=args.dry_run)
     return 0
 
 
