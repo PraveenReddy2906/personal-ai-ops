@@ -75,11 +75,20 @@ def refresh_profile(storage_state_path: Path, *, headless: bool = True, dry_run:
     from playwright.sync_api import sync_playwright  # type: ignore
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless)
+        browser = p.chromium.launch(
+            headless=headless,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
         context = browser.new_context(
             storage_state=str(storage_state_path),
             viewport={"width": 1366, "height": 768},
             locale="en-IN",
+            timezone_id="Asia/Kolkata",
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
         )
         page = context.new_page()
         page.set_default_timeout(25000)
@@ -88,10 +97,20 @@ def refresh_profile(storage_state_path: Path, *, headless: bool = True, dry_run:
             page.goto(PROFILE_URL, wait_until="domcontentloaded")
             time.sleep(random.uniform(3.0, 6.0))
 
+            page_title = ""
+            try:
+                page_title = (page.title() or "").strip()
+            except Exception:  # noqa: BLE001
+                page_title = ""
+
             body_text = page.inner_text("body")[:4000]
             issue = detect_block_or_expiry(page.url, body_text)
             if issue:
-                msg = f"Naukri Resdex Refresh HALTED: {issue} Please re-run export_naukri_state.py locally and update GitHub Secret NAUKRI_STORAGE_STATE_B64."
+                msg = (
+                    f"Naukri Resdex Refresh HALTED: {issue} "
+                    f"(url={page.url} | title={page_title!r}). "
+                    "Please re-run export_naukri_state.py locally and update GitHub Secret NAUKRI_STORAGE_STATE_B64."
+                )
                 print(f"::warning::{msg}")
                 send_telegram_warning(msg)
                 return 0  # Clean exit; never retry aggressively

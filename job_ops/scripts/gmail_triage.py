@@ -202,6 +202,24 @@ def job_dedup_key(company: str, title: str) -> str:
     return f"{normalize_text(company)}::{normalize_title(title)}"
 
 
+IGNORE_NOISE_SENDERS = (
+    "notifications@github.com",
+    "noreply@github.com",
+    "github actions",
+    "bookmyshow",
+    "tradetron",
+    "drive-shares-dm-noreply@google.com",
+    "comments-noreply@docs.google.com",
+    "docs.google.com",
+)
+
+
+def is_ignored_noise_email(sender: str, subject: str) -> bool:
+    """Fast pre-filter for non-job automated emails (GitHub, BookMyShow, Tradetron, Docs)."""
+    combined = f"{sender} {subject}".lower()
+    return any(token in combined for token in IGNORE_NOISE_SENDERS)
+
+
 def classify_with_rules(subject: str, sender: str, body: str) -> dict[str, Any]:
     """Fallback deterministic classifier if Gemini API key is absent or fails."""
     text = f"{subject} {sender} {body[:1500]}".lower()
@@ -382,6 +400,10 @@ def process_messages(messages: list[dict[str, str]], *, dry_run: bool = False) -
         sender = msg.get("sender", "")
         subject = msg.get("subject", "")
         body = msg.get("body", "")
+
+        if is_ignored_noise_email(sender, subject):
+            stats["skipped"] += 1
+            continue
 
         if gemini_key:
             try:
