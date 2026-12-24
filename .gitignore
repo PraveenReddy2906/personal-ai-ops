@@ -1,0 +1,42 @@
+# Job switch private data & PII (NEVER commit)
+job_ops/master_qa.json
+job_ops/resume/
+job_ops/data/
+
+# Session state, cookies, and browser artifacts
+*storage_state*.json
+*cookies*
+*.b64
+*.har
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+credentials.json
+credentials*.json
+client_secret*.json
+token.json
+token*.json
+service_account*.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

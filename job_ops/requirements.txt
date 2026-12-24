@@ -1,0 +1,9 @@
+# Lightweight dependencies for job_ops/ (NO Docker, NO local Ollama)
+# gmail_triage.py uses Python stdlib only (imaplib, email, urllib, json).
+# naukri_resdex.py & export_naukri_state.py require Playwright:
+playwright>=1.48.0,<2.0.0
+
+# Optional: only needed on headless GitHub Actions if syncing directly via
+# GOOGLE_SERVICE_ACCOUNT_JSON instead of local Antigravity gdrive/gdocs/gsheets CLIs.
+google-api-python-client>=2.150.0,<3.0.0
+google-auth>=2.35.0,<3.0.0

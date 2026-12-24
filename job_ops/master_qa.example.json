@@ -1,47 +1,36 @@
-
 {
-  "profile": {
-    "full_name": "PRAVEEN KUMAR REDDY MANDADI",
-    "email": "praveen18kumarreddy@gmail.com",
-    "phone": "+91-9346083958",
-    "github_url": "https://github.com/PraveenReddy2906",
-    "linkedin_url": "https://www.linkedin.com/in/praveen-reddy-2906",
-    "current_location": "Chennai, India",
-    "preferred_locations": ["Hyderabad", "Bengaluru", "Chennai", "Remote"],
-    "willing_to_relocate": true
+  "_comment": "Copy to job_ops/master_qa.json (gitignored). NEVER commit real CTC, phone, email, or personal identifiers.",
+  "full_name": "YOUR_FULL_NAME",
+  "email": "you@example.com",
+  "phone": "+91XXXXXXXXXX",
+  "current_company": "CURRENT_EMPLOYER",
+  "excluded_employers": [
+    "Comcast",
+    "Comcast India Engineering Centre"
+  ],
+  "total_experience_years": 4.0,
+  "relevant_experience_years": {
+    "java": 4.0,
+    "spring_boot": 4.0,
+    "microservices": 3.5,
+    "postgresql": 3.0,
+    "oracle": 3.0,
+    "kafka": 2.0,
+    "redis": 1.5,
+    "docker_kubernetes": 1.5,
+    "spring_ai": 0.5
   },
-  "experience": {
-    "total_years_full_time": 3.5,
-    "total_years_including_internship": 4,
-    "current_title": "Software Development Engineer - 2 (SDE II)",
-    "notice_period_days": 60,
-    "notice_period_negotiable": "Subject to discussion / buyout possible",
-    "serving_notice": false,
-    "blocked_companies": ["Comcast", "Comcast India Engineering Centre"]
-  },
-  "compensation_inr": {
-    "current_ctc_lpa": 16.0,
-    "current_ctc_annual_inr": 1600000,
-    "expected_ctc_lpa": 30.0,
-    "expected_ctc_annual_inr": 3000000,
-    "ctc_currency": "INR"
-  },
-  "skill_years": {
-    "Java": 4,
-    "Spring Boot": 4,
-    "Microservices": 4,
-    "PostgreSQL": 3,
-    "Oracle DB": 3,
-    "Apache Kafka": 1.5,
-    "Redis": 1.5,
-    "Docker_Kubernetes": 3,
-    "Spring AI_RAG": 1
-  },
-  "knockout_defaults": {
-    "authorized_to_work_in_india": true,
-    "requires_visa_sponsorship": false,
-    "work_mode_preference": ["Hybrid", "Remote", "On-site"],
-    "shift_availability": "Regular IST day shift",
-    "highest_degree": "B.Tech / B.E."
-  }
+  "current_ctc_lpa": "REDACTED",
+  "expected_ctc_lpa": "REDACTED",
+  "notice_period_days": 60,
+  "serving_notice_period": false,
+  "preferred_locations": [
+    "Hyderabad",
+    "Bengaluru",
+    "Chennai",
+    "Remote"
+  ],
+  "willing_to_relocate": true,
+  "work_authorization_india": true,
+  "resume_filename": "job_ops/resume/LATEST_SINGLE_COLUMN_ATS_RESUME.pdf"
 }
