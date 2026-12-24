@@ -43,7 +43,23 @@ Both Live (`999808242`) and Master V2 (`999815322`) passed structural, runtime-v
 - **Max Drawdown:** `-₹14,957.25` gross (`-₹15,303.48` net; worst episode `2025-11-10 → 2026-01-05`, recovered `2026-02-03` = `85` days)
 - **True `1x` ROC on `₹1.45L` capital:** `~34.7%/yr` pure F&O (`~30.8%/yr` after `₹472/mo` Starter; `~42.8%/yr` stacked with `12%` MF collateral)
 
-## 4. Minor Caveats for Gemini Review
+## 4. Forensic Audit Findings (24 Dec 2026 — CSV `positions-999680830261224.csv`)
+1. **Odd PE Leg Count (`781` PE legs = `391` Entry + `390` Repair Once + `779` Exit + `2` ExpirySettle):**
+   - Exact unmatched Entry PE (no paired `Repair Once`): **`2026-05-04 15:15:00` (Mon)** — `NIFTY 50 23750 PE`, `qty=65`, `px=9.05`, `rc=131` (Set 7 `P3-06`).
+2. **Missing `50%` of `Set 8` (`01C` Sensex CE: `24` legs in Master V2 vs `48` standalone):**
+   - **`20 / 24` missed dates** were **BLOCKED by `Open positions('SENSEX') == 0` / `Positions Detail('Entry','All','All','quantity','SENSEX') == 0`** because **Sets 4/5 (`06C` Sensex `0 DTE` `12:35–13:15`)** already held an open Sensex position on the same day (e.g., `2023-08-18`, `2023-09-01`, `2023-09-29`, `2024-01-12`, `2024-03-28`).
+   - Only **`4 / 24`** missed dates (`2024-04-05`, `2024-11-08`, `2024-11-22`, `2025-03-18`) had no Sensex trade at all.
+   - *Fix for future V2.1 draft:* remove cross-set `SENSEX == 0` gate on Set 8 if you want `01C` to fire as an active convexity hedge alongside `06C`.
+3. **`Set 3` (`20` legs):** Confirmed `20` legs = **`10` spreads** (`Set 1` Morning Bear Call = **`91` spreads**).
+4. **Year-by-Year P&L, `WFE` & Realistic RT Slippage (`₹24,018.75`):**
+   - `2023`: `+₹21,233.75` (`244` ord, slip `₹2,735`)
+   - `2024`: `+₹65,924.26` (`678` ord, slip `₹7,815`)
+   - `2025`: `+₹62,379.49` (`672` ord, slip `₹7,520`)
+   - `2026`: `+₹53,188.25` (`520` ord, slip `₹5,949`)
+   - **Total Gross:** `+₹2,02,725.74` (`4/4` green yrs) | **IS (`2023–24`) vs OOS (`2025–26`) `WFE`:** **`0.98`**
+   - **Realistic Net w/ RT Slip (`₹24,019`) + Ex-slip (`₹8,194`) + `₹10` API+GST (`₹24,945`):** **`+₹1,45,567.44`** (`~+₹44,313/yr` at `1x`, **`~26.7%/yr` pure F&O post-Starter / `~38.7%/yr` stacked w/ 12% MF** on `₹1.45L`).
+
+## 5. Minor Caveats for Gemini Review
 1. `COVERAGE_PARTIAL`: `4` sessions absent, `5` skipped.
 2. `SET_FLAG`: Thin sample on `Set 3` (`20` legs) and `Set 8` (`24` legs — `01C` Sensex CE).
 3. Overnight `P3-06` (Set 7) still requires Upstox `50:50` EOD cash/collateral rule (`>= ₹45k` cash at `1x`) and `Tue 09:15–09:20` `4%` ELM check before any live promotion.
