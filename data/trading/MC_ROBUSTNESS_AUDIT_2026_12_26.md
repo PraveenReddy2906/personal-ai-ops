@@ -37,3 +37,16 @@
 ## 4. Early Gate Check — Set 8 (`01C` Sensex 0 DTE CE Buyer)
 - **R²:** `0.187` | **Ex-Top-3 Days Net:** `₹-4,446` | **Ex-Top-5 Days Net:** `₹-9,227`
 - **Verdict:** **`DROP`** (Rule: DROP if R² < 0.50 or Ex-Top-3 turns negative).
+
+## 5. Final 10,000-Sim Monte Carlo Verdict — Pure Intraday `V2.2` Winner (26 Dec 2026, 17:45 IST)
+
+| Portfolio | Capital | Ann Net `₹20` (ROC) | Ann Net `₹10` (ROC) | Block-5d 95th DD (`₹20` / `₹10`) | Sharpe (`₹20` / `₹10`) | DSR N=35/14 (`₹20`) | Stress (2.0x slip + -40% decay) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Exact Live Bot (`06C 1L + 04C 1L`)** | `₹1.15L` | `₹17,056` (`14.8%`) | `₹22,429` (`19.5%`) | `-₹15,091` / `-₹13,105` | `1.60` / `1.97` | `78.5%–88.5%` | Positive (`P(KS -₹17.5k) = 2.2% / 0.8%`) |
+| **★ Pure Intraday (`06C 1L + 04C 2L`)** | `₹1.25L` | **`₹26,927` (`21.5%`)** | **`₹32,300` (`25.8%`)** | `-₹26,483` / `-₹24,243` | `1.41` / `1.65` | `67.3%–80.6%` | **`+₹507/yr`** *(Return/DD `1.02`)* |
+| **V2.2 Full As-Is (`04C 2L + Set 7 @15:10`)** | `₹1.50L` | `₹28,091` (`18.7%`) | `₹35,512` (`23.7%`) | `-₹31,958` | `1.38` | — | **`-₹2,601/yr`** *(Return/DD `0.88`)* |
+| **V2.2 (`04C 1L + Set 7 @15:10`)** | `₹1.45L` | `12.6%` ROC | — | `-₹21,658` | — | — | SKIP |
+
+- **Set 8 (`01C`):** PERMANENTLY DROPPED (`R² = 0.187`, Ex-Top-3 `-₹4,446`).
+- **Set 7 (`P3-06`):** PARKED / OPTIONAL FUTURE (`15:10` left un-reverted + `2026-04-29` holiday ITM `ExpirySettle`).
+- **Calibrated Live Kill Switch (`1x` `06C + 04C`):** `-₹17,500` (vs `-₹9,500` for `06C`-only).
