@@ -1,23 +1,29 @@
 # 60-Month Bear/Crash & Walk-Forward Audit (2021-11-19 → 2026-11-19)
 
-**Date:** 2026-12-26 IST | **Live Bot `SID 1000413718`:** UNTOUCHED | **Wallet Spent:** `₹80` (`₹460 → ₹380` remaining)
+**Date:** 2026-12-26 IST | **Live Bot `SID 1000413718`:** UNTOUCHED | **Wallet Balance:** `₹260` remaining (`₹200` spent out of `₹460`)
 
 ## 1. Phase 1 (₹0) — Monte Carlo & Robustness Summary
 - Full report: `MC_ROBUSTNESS_AUDIT_2026_12_26.md` (Drive ID `1mMv37wkvEsSqjq8i_5NPUgNCbBd44A1A`, GitHub commit `e14024b`).
 - **Set 8 (`01C` Sensex 0 DTE CE Buyer):** **`DROP`** (`R² = 0.187 < 0.50`, `Ex-Top-3 = -₹4,446`, `68.4%` 12m loss probability post-Starter). Excluded from `MASTER_PORTFOLIO_V2_2_DRAFT`.
 - **`MASTER-V2` Stress Test (₹20/ord + 0.15% Sell STT):** Stays net positive even at `2.0x` slippage + `-40%` gross edge decay (`+₹29,347` net over 3.29y, `+₹3,268/yr` post-Starter).
 
-## 2. Phase 2 — 60-Month Nifty-Only Backtests (`2021-11-19 → 2026-11-19`, `high_low`, `Open`, `1m`)
+## 2. Phase 3 — Sweep B: COMPLETE 6/6 Grid (`04C` Mon/Fri NF 300W PE, 60M `2021-11-19 → 2026-11-19`, `1m`, `high_low`, `Open`)
 
-| Strategy / Variant | Template ID | BT Job ID | Gross ₹ | TT Net ₹ | WR % | Gross DD ₹ | Net DD ₹ | Fills | Calendar Years | Verdict |
-|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| **`04C` Mon/Fri NF 300W PE** | `999807454` | `ttbt-999699458261226` | +₹44,801 | +₹37,727 | 49.49% | -₹10,361 | -₹12,493 | 586 | `21:-231 \| 22:-3,029 \| 23:+10,881 \| 24:+8,798 \| 25:+15,216 \| 26:+13,166` | **PASS** (4/5 full yrs green; mild 2022 bear drag) |
-| **`P3-06` 15:15 Overnight** | `999807622` | `ttbt-999699462261226` | +₹39,468 | +₹37,048 | 65.28% | -₹9,071 | -₹9,197 | 388 | `22:+1,232 \| 23:+14,004 \| 24:+12,555 \| 25:+2,831 \| 26:+8,846` | **PASS** (5/5 green yrs incl. 2022!) |
+| Variant | Template ID | BT Job ID | Gross ₹ | TT Net ₹ | True Net `₹20/ord` | True Net `₹10 API` | WR % | Gross DD ₹ | Fills | Full Green Yrs (`22–26`) | Calendar Years (`21..26`) | Report |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| **`ST(10,2) + ADX>18`** | `999832798` | `ttbt-999699738261226` | **+₹59,722** | **+₹52,465** | **+₹23,956** | **+₹38,210** | 50.66% | -₹8,369 | 604 | **5/5** | `21:-231 \| 22:+1,531 \| 23:+12,006 \| 24:+13,800 \| 25:+19,347 \| 26:+13,270` | https://tradetron.tech/bt/view/c5f622613d5de411179f8e8e5db83fab |
+| **`ST(10,2) + ADX>20`** *(Live)* | `999807454` | `ttbt-999699458261226` | +₹44,801 | +₹37,727 | +₹10,067 | +₹23,897 | 49.49% | -₹10,361 | 586 | 4/5 | `21:-231 \| 22:-3,029 \| 23:+10,881 \| 24:+8,798 \| 25:+15,216 \| 26:+13,166` | https://tradetron.tech/bt/view/6005820649bfbbc9813bba3a3da9e287 |
+| **`ST(10,2) + ADX>22`** | `999832802` | `ttbt-999699742261226` | +₹28,171 | +₹21,353 | **-₹4,985** | +₹8,184 | 48.03% | -₹12,990 | 558 | 4/5 | `21:-1,852 \| 22:-5,278 \| 23:+9,942 \| 24:+8,642 \| 25:+7,147 \| 26:+9,571` | https://tradetron.tech/bt/view/4035ab349b1fef09e997406f5921c2a8 |
+| **`ST(10,3) + ADX>18`** | `999832874` | `ttbt-999699826261226` | **+₹52,566** | **+₹46,259** | **+₹21,338** | **+₹33,798** | **50.95%** | **-₹7,257** | 528 | **5/5** | `21:-2,476 \| 22:+5,574 \| 23:+10,949 \| 24:+8,564 \| 25:+17,927 \| 26:+12,028` | https://tradetron.tech/bt/view/b0f05be60019ce47b16e0c749c80fae1 |
+| **`ST(10,3) + ADX>20`** | `999832878` | `ttbt-999699834261226` | +₹44,873 | +₹38,895 | +₹15,295 | +₹27,095 | 50.60% | -₹8,846 | 500 | 4/5 | `21:-2,476 \| 22:-2,239 \| 23:+9,799 \| 24:+8,668 \| 25:+19,055 \| 26:+12,067` | https://tradetron.tech/bt/view/dc848f2a2ebe52399a46023ace6d331e |
+| **`ST(10,3) + ADX>22`** | `999832882` | `ttbt-999699842261226` | +₹26,471 | +₹20,737 | **-₹1,636** | +₹9,550 | 49.15% | -₹11,810 | 474 | 4/5 | `21:-2,476 \| 22:-5,372 \| 23:+8,710 \| 24:+7,546 \| 25:+10,039 \| 26:+8,024` | https://tradetron.tech/bt/view/0fa59ca048535f778ade57d38c2c8184 |
 
-- `04C` 60M Report: https://tradetron.tech/bt/view/6005820649bfbbc9813bba3a3da9e287
-- `P3-06` 15:15 60M Report: https://tradetron.tech/bt/view/6770970772a61e4879b75d1c8955e27a
+- **Sweep B Verdict: `PASS — BROAD HOLDING-UP PLATEAU at ADX > 18`**
+  - Both `ST(10,2) + ADX>18` and `ST(10,3) + ADX>18` achieve **5/5 full green years including 2022 bear/chop**, over **2x** higher true `₹20` net profit than `ADX>20`, and lower drawdown!
+  - `ST(10,3) + ADX>18` has the **lowest drawdown (`-₹7,257`)** and **strongest 2022 (`+₹5,574`)**.
+  - `ADX>22` fails net expectancy at `₹20/ord` on both `ST(10,2)` and `ST(10,3)`.
 
-## 3. Phase 3 — Sweep C (`P3-06` Mon→Tue Overnight Entry Timing, 60M `2021-11-19 → 2026-11-19`)
+## 3. Phase 3 — Sweep C: COMPLETE 3/3 Grid (`P3-06` Mon→Tue Overnight, 60M `2021-11-19 → 2026-11-19`)
 
 | Entry Time | Template ID | BT Job ID | Gross ₹ | TT Net ₹ | WR % | Gross DD ₹ | Net DD ₹ | Green Yrs | Report |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
@@ -25,13 +31,8 @@
 | **`15:15`** *(Baseline)* | `999807622` | `ttbt-999699462261226` | **+₹39,468** | **+₹37,048** | **65.28%** | **-₹9,071** | **-₹9,197** | **5/5** | https://tradetron.tech/bt/view/6770970772a61e4879b75d1c8955e27a |
 | **`15:20`** | `999832602` | `ttbt-999699546261226` | **+₹40,450** | **+₹38,050** | **66.32%** | **-₹8,723** | **-₹9,130** | **5/5** | https://tradetron.tech/bt/view/ff3b4e1c0521cb640d0f1ba58d74e52c |
 
-- **Sweep C Verdict: `PASS — HOLDING UP PLATEAU`**
-  - All 3 adjacent timestamps are profitable (`64.9%–66.3%` WR).
-  - `15:15` and `15:20` both achieved **5/5 green calendar years** including 2022 bear/chop.
-  - **Action:** **KEEP Set 7 (`P3-06`) at `15:15`** in `MASTER_PORTFOLIO_V2_2_DRAFT`.
+- **Sweep C Verdict: `PASS — HOLDING UP PLATEAU`** — keep `P3-06` at **`15:15`**.
 
-## 4. Final Decisions for `MASTER_PORTFOLIO_V2_2_DRAFT`
-- **KEEP:** `06C` (Sets 1–5), `04C` (Set 6, `2L`), `P3-06` (Set 7, **`15:15`**).
-- **DROP:** Set 8 (`01C` Sensex 0 DTE CE Buyer — failed Phase 1 MC Early Gate).
-- **Mandatory Holiday Fix:** Change Universal Exit from `Week Day == 5 and Time >= 1525` to **`Week Day != 1 and Time >= 1525`**.
-- **Next Optional Sweeps (Wallet ₹380 left):** Sweep A (`06C` SL/Width, ₹120) and Sweep B (`04C` ST/ADX, ₹80–₹120), plus final `₹20` `MASTER_PORTFOLIO_V2_2_DRAFT` 1-Min FastBT & `Live Offline` paper deploy.
+## 4. In-Progress & Remaining
+- **Running:** `MASTER_PORTFOLIO_V2_2_DRAFT` (`999832634`, `ttbt-999699578261226`, **27%** complete through `2024-06-24`).
+- **Remaining:** Sweep A (`06C` Sets 1–3, `SL -750/-950/-1150 × 200W/250W`, `6` variants, `₹120` out of `₹260` wallet left).
