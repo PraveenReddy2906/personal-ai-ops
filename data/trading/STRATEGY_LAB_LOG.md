@@ -100,3 +100,17 @@ All three runs completed cleanly with `0` unclosed positions, `0` unhedged/width
 - **Run A (`₹20`, pending approval + MCP reconnect):** **`LAB-P3-02`** — `0 DTE` Afternoon Debit Gamma Spread (`13:00–14:45`, Tue NF + Thu SX, `Entry` BUY ATM → `Repair Once` SELL `ATM±2` or `3`, `0%` ELM, `15:10` exit).
 - **Run B (`₹20`, pending approval + MCP reconnect):** **`MASTER_PORTFOLIO_V2_DRAFT`** — Combined 1-Min FastBT (`06C` Sets 1–5 `1L` + `04C` Set 6 `2L` doubled SL + `P3-06` Set 7 `1L` overnight + `01C` Set 8 `1L` or winning Run A `CE` slice; move `15:05` out of Universal Exit into Sets 1–6 & 8).
 - **Rule:** NEVER commit private Tradetron export bearer URLs to this file (previous link removed 24 Dec 2026).
+
+---
+
+## 26 Dec 2026 Final Update — Phase 1 MC + 60M Sweeps A/B/C + `UNIFIED_06C_1L_04C_2L_V2_2` (`999834722`)
+- **Wallet Balance:** `₹160` remaining (`8` runs left at `₹20/run`; final sync pass spent `₹0`).
+- **Live Bot Isolation:** Active live **`SID 1000413718`** (`UNIFIED_06C_04C_MTWF_V1`, template `999808242`) untouched. Calibrated combined `1x` Live Kill Switch = **`-₹17,500`** (vs `-₹9,500` for `06C`-only).
+- **Phase 1 (₹0) MC & Robustness (`MC_ROBUSTNESS_AUDIT_2026_12_26.md`):**
+  - **Set 8 (`01C` Sensex CE Buyer):** **PERMANENTLY DROPPED** (`R² = 0.187`, `Ex-Top-3 = -₹4,446`, `68.4%` 12m loss prob post-Starter).
+  - **Winner Pure Intraday (`06C 1L + 04C 2L`, `₹1.25L`):** **`₹26,927/yr @ ₹20` (`21.5%` ROC pre-tax / `14.8%` post-tax)** | `₹32,300/yr @ ₹10 API` (`25.8%`), Block-5d 95th DD `-₹26,483`, DSR `67.3%–80.6%`, stays **`+₹507/yr @ 2.0x slip + -40% decay`**.
+- **60M Sweeps (`WALKFORWARD_60M_70_30_AUDIT.md`, `2021-11-19 → 2026-11-19`):**
+  - **Sweep A (`06C` NF Sets 1–3, `5/5` complete):** **`PASS`** — `SL -750 / 250W` #1 peak (`+₹64,214` G, `+₹44,135` ex-slip @ `₹20`, `-₹6,256` DD, `6/6` green yrs); `SL -950 / 250W` confirmed plateau (`+₹61,870` G, `WFE 1.32`).
+  - **Sweep B (`04C` Mon/Fri 300W PE, `6/6` complete):** **`PASS`** — broad plateau at **`ADX > 18`**; `ST(10,3) + ADX > 18` chosen (`+₹52,566` G, lowest DD `-₹7,257`, `5/5` green yrs incl. `2022: +₹5,574`, `13%` fewer orders).
+  - **Sweep C (`P3-06` Mon→Tue Overnight, `3/3` complete):** **`PASS`** (`15:15` & `15:20` both `5/5` green yrs) — **PARKED / OPTIONAL FUTURE** due to `15:10` un-reverted & `2026-04-29` holiday ITM `ExpirySettle` caught in V2.2 draft.
+- **New Draft Saved (`0` validation errors):** **`UNIFIED_06C_1L_04C_2L_V2_2` (`999834722`)** — pure intraday 6-set, Sets 1–3 `06C 1L / -₹750 SL`, Sets 4–5 Sensex `06C 1L / -₹950 SL`, Set 6 `04C 2L / -₹1,800 SL / ST(10,3) + ADX > 18`, daily `15:05` UE, no Set 7/8. Marked for future review (Starter 1-slot limit blocked `Live Offline` deploy while live `SID 1000413718` runs).
