@@ -63,3 +63,10 @@ Before giving ANY margin estimate, ROC/wealth projection, scaling sign-off, or s
           - `20x`: Nifty `-15000/+24000` | Sensex `-19000/+30000`
 5.  **2-Lot Graduation Gates (Target Q2 2027):** Scale `1x -> 2x` ONLY when ALL 4 hold: (a) `>= 10–15` live trades completed with zero API/margin errors, (b) live slippage `<= 1.0 pt` Nifty / `<= 3–4 pts` Sensex and positive cumulative gross, (c) Upstox usable margin **`>= ₹2.10L`** (`>= ₹25k` cash) verified on an expiry day, (d) all 5 Set exits doubled via `Pause -> Exit -> Edit -> 2x -> Reactivate`.
 6.  **Weekly Audit Cadence:** Log every Sunday at `11:00 AM` inside the master live workbook on Google Drive using Tradetron Reports CSV + Upstox F&O P&L / Contract Notes. Keep `₹30k+/mo` SIP feeding collateral base while backend job switch stays 90% priority.
+
+---
+
+## 26 Dec 2026 Sync Addendum — 12-Point Failure Gate & Pure Intraday V2.2
+- Enforce the **12-Point Algo Failure & Anti-Overfitting Gate** (`Algo_Failure_Modes_Checklist`, ID `1CJadsxhD_IYiQ7QQdQOFr0Dy0kD4y31agljY2owSrpc`).
+- **Combined `1x` Live Kill Switch:** **`-₹17,500`**. **Default Costing:** `₹20/order + 18% GST` + `0.15%` Sell STT.
+- **Upstox BFO (Sensex):** **CONFIRMED LIVE**. **Set 8 (`01C`):** **DROPPED**. **Set 7 (`P3-06`):** **PARKED**. Draft **`UNIFIED_06C_1L_04C_2L_V2_2` (`999834722`)** saved (`0` errors, `ST(10,3)+ADX>18` on `04C 2L`, Sensex `-₹950` SL).

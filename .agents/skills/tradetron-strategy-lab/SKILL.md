@@ -89,3 +89,12 @@ Every new draft strategy created in Strategy Lab MUST pass these 8 bug checks be
   - **MCP cannot place live orders:** Live deployment edits and reloads remain manual via Tradetron web UI (`Pause -> Exit -> Update -> Reactivate`).
   - **Backtest date lag:** FastBT windows end 35 days before the current date; factor this into out-of-sample checks.
   - **Silent wallet drain:** A single 16-variant `tt_backtest_sweep` costs Rs 320 (> Rs 300 cap). Keep sweeps small (4-6 variants) and explicitly approved.
+
+---
+
+## 26 Dec 2026 Sync Addendum — 12-Point Failure Gate, Kill Switch & Portfolio Status
+- **12-Point Algo Failure & Anti-Overfitting Gate:** Cross-checked against `Algo_Failure_Modes_Checklist` (`1CJadsxhD_IYiQ7QQdQOFr0Dy0kD4y31agljY2owSrpc`) — timing plateau (`±5m`), SL plateau & lot scaling, `X > Y` TSL rule, zero re-cost loops, 60M bear/chop test (`2022`), Deflated Sharpe Ratio (DSR), frozen 70/30 IS/OOS walk-forward, sample size (`>60–80` trades) & Ex-Top-3 check, calibrated Kill Switch, indicator sensitivity plateau, collateral-crash margin buffer (`25%–30%`), and live execution drift (`1.5x/2.0x` slippage stress).
+- **Calibrated `1x` Live Kill Switch:** Combined `06C + 04C` = **`-₹17,500`** (`06C`-only = `-₹9,500`).
+- **Default Cost Model:** Conservative Upstox **`₹20/order + 18% GST`** + `0.15%` Sell STT + realistic RT slippage (`₹10/order` API reported side-by-side).
+- **Upstox BFO (Sensex) Status:** **CONFIRMED LIVE** (Hemant, Tradetron Support, 23 Dec 2026).
+- **Portfolio Decisions:** Set 8 (`01C` Sensex CE Buyer) = **PERMANENTLY DROPPED** (`R² = 0.187`, `Ex-Top-3 = -₹4,446`). Set 7 (`P3-06` Overnight) = **PARKED / OPTIONAL FUTURE**. Saved pure intraday draft **`UNIFIED_06C_1L_04C_2L_V2_2` (`999834722`, `0` errors)** for future review. Wallet: **`₹160` / 8 runs**.

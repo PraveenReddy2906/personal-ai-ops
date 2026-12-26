@@ -68,3 +68,11 @@ Always audit Condition Builder screenshots, JSON exports, and FastBT trade logs 
 1.  User uploads **Tradetron Reports CSV** (`tradetron.tech/user/reports`) + **Upstox F&O P&L Excel** or **Digital Contract Note PDF**.
 2.  Compute exact per-trade slippage (`Upstox Actual Gross - Tradetron Gross`), actual Upstox charges, cumulative net P&L, drawdown vs Hard Kill Switch (`-₹9,500` on 1x), and check graduation gates (`>= 10-15` live trades, slippage `<= 1.0 pt` Nifty / `<= 3-4 pts` Sensex, **`₹2.10L` usable margin** with `₹25k+` cash).
 3.  Update the master live workbook in Drive with the new live rows (log any execution/margin rejection events in `PreLive_Margin_and_Checks`) and run a 2-minute Backend Job-Switch Balance check.
+
+---
+
+## 26 Dec 2026 Sync Addendum — 12-Point Failure Gate & Calibrated Kill Switch
+- Enforce the **12-Point Algo Failure & Anti-Overfitting Gate** (`Algo_Failure_Modes_Checklist`, ID `1CJadsxhD_IYiQ7QQdQOFr0Dy0kD4y31agljY2owSrpc`).
+- **Combined `1x` Live Kill Switch (`SID 1000413718`):** **`-₹17,500`** (`06C`-only = `-₹9,500`).
+- **Default Costing:** Upstox **`₹20/order + 18% GST`** + `0.15%` Sell STT + realistic RT slippage (`₹10/order` API side-by-side).
+- **Upstox BFO (Sensex):** **CONFIRMED LIVE** (23 Dec 2026). **Set 8 (`01C`):** **DROPPED**. **Set 7 (`P3-06`):** **PARKED**. Draft **`UNIFIED_06C_1L_04C_2L_V2_2` (`999834722`)** ready (`0` errors).
